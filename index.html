@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Kalaburagi - Travel Blog</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Styles and Font Setup */
+        :root {
+            --primary: #F97316; /* Orange 600 */
+            --secondary: #10B981; /* Emerald 500 */
+            --dark: #1F2937; /* Gray 800 */
+            --light: #F9FAFB; /* Gray 50 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Nav Link Hover Effect */
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s ease-out;
+            border-radius: 9999px; /* For rounded underline */
+        }
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Card Hover Effect */
+        .destination-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Banner Background with Gradient Overlay */
+        #hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1200x600/10b981/ffffff?text=KALABURAGI+HERITAGE+SITE') center center/cover no-repeat;
+            min-height: 70vh;
+        }
+
+        /* Loading Spinner for dynamic content */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Site Title -->
+                <a href="#" class="text-2xl font-extrabold text-gray-900 tracking-wider">
+                    Namma<span class="text-orange-500">Kalaburagi</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Home</a>
+                    <a href="#blog" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Blog Posts</a>
+                    <a href="#destinations" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Destinations</a>
+                    <a href="#guides" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Guides</a>
+                    <a href="#story" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Share Story</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-orange-600 font-semibold">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-orange-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg pb-2">
+            <a href="#home" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Home</a>
+            <a href="#blog" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Blog Posts</a>
+            <a href="#destinations" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Destinations</a>
+            <a href="#guides" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Guides</a>
+            <a href="#story" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Share Story</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 hover:text-orange-600 font-medium transition duration-150 ease-in-out">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner (Home Section) -->
+        <section id="hero-banner" class="flex items-center justify-center text-center p-10 mb-12" aria-label="Featured Kalaburagi heritage site banner">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 shadow-lg">
+                    Discover Namma Kalaburagi
+                </h1>
+                <p class="text-xl text-gray-200 mb-8 font-light">
+                    Explore the rich cultural heritage and hidden gems of Kalaburagi, Karnataka. Your journey starts here.
+                </p>
+                <a href="#destinations" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    Start Exploring
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Destinations -->
+        <section id="destinations" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12 border-b-4 border-orange-500 inline-block mx-auto pb-2">
+                Popular Destinations
+            </h2>
+            <div id="destination-list" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Dynamic Destination Cards will be inserted here by JavaScript -->
+            </div>
+            <div id="loading-spinner" class="spinner mx-auto mt-8"></div>
+        </section>
+
+        <!-- Featured Blog Posts -->
+        <section id="blog" class="bg-gray-100 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12 border-b-4 border-orange-500 inline-block mx-auto pb-2">
+                    Latest Blog Posts
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Post 1 -->
+                    <article class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://www.indianholiday.com/photo-gallery/karnataka/tourist-attractions/monuments/gulbarga-fort/Gulbarga-Fort-view-3819.jpg" alt="Image of Gulbarga Fort">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full mb-2 inline-block">History</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">The Majestic Walls of Gulbarga Fort</h3>
+                            <p class="text-gray-600 text-sm mb-4">A deep dive into the architectural marvel and historical significance of one of the Deccan's finest forts.</p>
+                            <a href="#" class="text-orange-500 hover:text-orange-600 font-semibold flex items-center">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Post 2 -->
+                    <article class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://tse2.mm.bing.net/th/id/OIP.1fYsEFI5jn93X-9hh3pa4gHaEz?pid=Api&P=0&h=180" alt="Image of Khwaja Banda Nawaz Dargah">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-purple-600 bg-purple-100 px-3 py-1 rounded-full mb-2 inline-block">Culture</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">A Visit to the Khwaja Banda Nawaz Dargah</h3>
+                            <p class="text-gray-600 text-sm mb-4">Understanding the spiritual and architectural brilliance of this famous shrine.</p>
+                            <a href="#" class="text-orange-500 hover:text-orange-600 font-semibold flex items-center">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Post 3 -->
+                    <article class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                        <img class="w-full h-48 object-cover" src="https://hinterscapes.com/blog/wp-content/uploads/2019/12/fish-thali-goa-special-food-1024x918.jpg" alt="Image of local Kalaburagi cuisine">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-red-600 bg-red-100 px-3 py-1 rounded-full mb-2 inline-block">Food</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Kalaburagi's Culinary Delights: A Food Guide</h3>
+                            <p class="text-gray-600 text-sm mb-4">From Jolada Rotti to local sweets, discover the must-try dishes of the region.</p>
+                            <a href="#" class="text-orange-500 hover:text-orange-600 font-semibold flex items-center">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter/Guide Section -->
+        <section id="guides" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+                    Connect with Local Guides
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                    Our verified local guides provide in-depth knowledge and personalized recommendations. Find your perfect travel companion.
+                </p>
+                <a href="#contact" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    View Guide Profiles
+                </a>
+            </div>
+        </section>
+
+        <!-- Share Your Story Form -->
+        <section id="story" class="bg-orange-50 py-16">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8">
+                    Share Your Kalaburagi Story
+                </h2>
+                <div class="bg-white p-8 rounded-xl shadow-2xl">
+                    <form id="story-form">
+                        <div class="mb-4">
+                            <label for="story-title" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                            <input type="text" id="story-title" name="title" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-150">
+                        </div>
+                        <div class="mb-4">
+                            <label for="story-content" class="block text-sm font-medium text-gray-700 mb-1">Your Story</label>
+                            <textarea id="story-content" name="content" rows="6" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-150"></textarea>
+                        </div>
+                        <div class="mb-6">
+                            <label for="story-author" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                            <input type="text" id="story-author" name="author" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 transition duration-150">
+                        </div>
+                        <button type="submit" id="submit-story-btn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition duration-300 transform hover:scale-[1.01]">
+                            Submit Story
+                        </button>
+                    </form>
+                    <div id="story-message" class="mt-4 p-3 bg-emerald-100 text-emerald-700 rounded-lg hidden" role="alert"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-3 border-b border-orange-500 pb-1">Explore</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-orange-400 transition duration-150">Home</a></li>
+                        <li><a href="#blog" class="hover:text-orange-400 transition duration-150">Blog</a></li>
+                        <li><a href="#destinations" class="hover:text-orange-400 transition duration-150">Destinations</a></li>
+                        <li><a href="#guides" class="hover:text-orange-400 transition duration-150">Guides</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3 border-b border-orange-500 pb-1">Connect</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="mailto:info@kalaburagitourism.com" class="hover:text-orange-400 transition duration-150">Email Us</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition duration-150">Facebook</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition duration-150">Instagram</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition duration-150">Twitter</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2">
+                    <h3 class="text-lg font-bold mb-3 border-b border-orange-500 pb-1">About Namma Kalaburagi</h3>
+                    <p class="text-sm text-gray-400">
+                        A dedicated space for travelers to discover the cultural significance, history, and beauty of Kalaburagi. Share your stories and connect with local guides.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-400">&copy; 2025 Namma Kalaburagi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for dynamic content and interactivity -->
+    <script>
+        // --- 1. Mobile Menu Toggle ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu a');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+
+        // --- 2. Dynamic Content: Destination Cards (Simulation) ---
+        const destinationsData = [
+            {
+                name: "Gulbarga Fort",
+                description: "A historic fort built in the 14th century, featuring a unique Persian architectural style and a stunning mosque.",
+                image: "https://karnatakatourism.org/wp-content/uploads/2020/06/kalaburagi_fort.jpg",
+                category: "Heritage",
+                link: "#"
+            },
+            {
+                name: "Khwaja Banda Nawaz Dargah",
+                description: "A revered Sufi shrine and architectural masterpiece that draws devotees from various faiths.",
+                image: "https://tse3.mm.bing.net/th/id/OIP.col3IEntJHHST73xCCf95AHaDn?pid=Api&P=0&h=180",
+                category: "Spiritual",
+                link: "#"
+            },
+            {
+                name: "Sharana Basaveshwara Temple",
+                description: "Dedicated to the Lingayat saint Sharana Basaveshwara, this temple is a center of culture and tradition.",
+                image: "https://images.deccanherald.com/deccanherald/import/sites/dh/files/gallery_images/file7922bp62iy1wdv3k5ml.jpg?w=1200",
+                category: "Religious",
+                link: "#"
+            },
+            {
+                name: "Buddha Vihar",
+                description: "A massive and serene Buddhist temple complex known for its peaceful atmosphere and grand scale.",
+                image: "https://ak.jogurucdn.com/media/image/p25/place-2017-07-11-11-4c21d22e9ff170ca539dcdec6e42764e.jpg",
+                category: "Serenity",
+                link: "#"
+            }
+        ];
+
+        function renderDestinations() {
+            const container = document.getElementById('destination-list');
+            const spinner = document.getElementById('loading-spinner');
+            spinner.style.display = 'block';
+
+            // Simulate network delay for fetching data
+            setTimeout(() => {
+                spinner.style.display = 'none'; // Hide spinner
+                container.innerHTML = ''; // Clear existing content
+
+                destinationsData.forEach(dest => {
+                    const card = document.createElement('div');
+                    card.className = 'destination-card bg-white rounded-xl shadow-xl overflow-hidden';
+                    card.innerHTML = `
+                        <img class="w-full h-56 object-cover" src="${dest.image}" alt="Image of ${dest.name}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/555/ffffff?text=Image+Not+Found';">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-orange-600 bg-orange-100 px-3 py-1 rounded-full mb-2 inline-block">${dest.category}</span>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">${dest.name}</h3>
+                            <p class="text-gray-600 mb-4">${dest.description}</p>
+                            <a href="${dest.link}" class="text-emerald-500 hover:text-emerald-600 font-semibold flex items-center">
+                                View Guide
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }, 500); // 0.5 second delay
+        }
+
+        // Run the function when the page loads
+        document.addEventListener('DOMContentLoaded', renderDestinations);
+
+
+        // --- 3. Form Submission Handler (Share Story) ---
+        const storyForm = document.getElementById('story-form');
+        const storyMessage = document.getElementById('story-message');
+        const submitButton = document.getElementById('submit-story-btn');
+
+        storyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            const formData = {
+                title: document.getElementById('story-title').value,
+                content: document.getElementById('story-content').value,
+                author: document.getElementById('story-author').value,
+                date: new Date().toLocaleDateString()
+            };
+
+            // Simulate successful story submission
+            setTimeout(() => {
+                storyMessage.textContent = `Success! Your story, "${formData.title}", has been submitted by ${formData.author} and is awaiting review. Thank you for sharing!`;
+                storyMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                storyMessage.classList.add('bg-emerald-100', 'text-emerald-700');
+                storyForm.reset();
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Story';
+            }, 1000); // 1 second delay
+        });
+
+    </script>
+</body>
+</html>
